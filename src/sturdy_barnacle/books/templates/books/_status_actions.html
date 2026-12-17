@@ -1,0 +1,11 @@
+{# Quick status buttons. Expects `book`, optional `next`, optional `small`. #}
+{% with s=book.status %}
+  {% if s == "want_to_read" %}{% include "books/_status_button.html" with action="start" label="Start" %}{% endif %}
+  {% if s == "reading" %}{% include "books/_status_button.html" with action="pause" label="Pause" %}{% endif %}
+  {% if s == "paused" %}{% include "books/_status_button.html" with action="resume" label="Resume" %}{% endif %}
+  {% if s == "dnf" %}{% include "books/_status_button.html" with action="resume" label="Pick back up" %}{% endif %}
+  {% if s == "reading" or s == "paused" %}
+    {% include "books/_status_button.html" with action="finish" label="Finish" %}
+    {% include "books/_status_button.html" with action="dnf" label="DNF" %}
+  {% endif %}
+{% endwith %}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bookshelf{% endblock %}</title>
+  <style>
+    :root { --fg:#222; --muted:#666; --accent:#3b5bdb; --bg:#fafafa; --border:#ddd; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: .75rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    header a.brand { font-weight: 700; font-size: 1.2rem; color: var(--fg); text-decoration: none; }
+    main { max-width: 960px; margin: 1.5rem auto; padding: 0 1.5rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: .85rem; color: var(--muted); text-transform: uppercase; }
+    .btn { display:inline-block; padding:.4rem .8rem; border:1px solid var(--accent); border-radius:4px; background:#fff; color:var(--accent); text-decoration:none; cursor:pointer; font-size:.9rem; }
+    .btn.primary { background: var(--accent); color:#fff; }
+    .btn.danger { border-color:#c92a2a; color:#c92a2a; }
+    .btn.small { padding:.2rem .5rem; font-size:.8rem; }
+    form.inline { display:inline; }
+    .badge { display:inline-block; padding:.1rem .5rem; border-radius:999px; font-size:.8rem; background:#eee; }
+    .badge.reading { background:#d3f9d8; } .badge.paused { background:#fff3bf; }
+    .badge.finished { background:#d0ebff; } .badge.dnf { background:#ffe3e3; }
+    .messages { list-style:none; padding:0; }
+    .messages li { padding:.6rem 1rem; border-radius:4px; background:#e6fcf5; margin-bottom:.5rem; }
+    .messages li.error { background:#ffe3e3; }
+    .filters { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .filters input, .filters select { padding:.35rem; }
+    .form-row { margin-bottom: 1rem; }
+    .form-row label { display:block; font-weight:600; margin-bottom:.25rem; }
+    .form-row input, .form-row select, .form-row textarea { width:100%; max-width:480px; padding:.4rem; font: inherit; }
+    .helptext { color: var(--muted); font-size: .85rem; }
+    .errorlist { color:#c92a2a; margin:.25rem 0; padding-left:1rem; }
+    dl { display:grid; grid-template-columns: 10rem 1fr; gap:.4rem 1rem; }
+    dt { font-weight:600; color: var(--muted); }
+    .actions { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+    .muted { color: var(--muted); }
+    .user-nav { display:flex; gap:.75rem; align-items:center; }
+    .strength { max-width:480px; margin-top:.4rem; }
+    .strength-bar { height:6px; background:#eee; border-radius:3px; overflow:hidden; }
+    .strength-bar span { display:block; height:100%; width:0; transition: width .2s, background .2s; }
+    .strength[data-score="0"] span { background:#c92a2a; }
+    .strength[data-score="1"] span { background:#e8590c; }
+    .strength[data-score="2"] span { background:#f59f00; }
+    .strength[data-score="3"] span { background:#74b816; }
+    .strength[data-score="4"] span { background:#2f9e44; }
+    .strength-label { font-size:.85rem; font-weight:600; margin-top:.2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'books:list' %}">📚 Bookshelf</a>
+    <nav class="user-nav">
+      {% if user.is_authenticated %}
+        <a class="btn primary" href="{% url 'books:create' %}">+ Add book</a>
+        <span class="muted">{{ user.username }}</span>
+        <form class="inline" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}<button class="btn" type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a class="btn" href="{% url 'login' %}">Log in</a>
+        <a class="btn primary" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

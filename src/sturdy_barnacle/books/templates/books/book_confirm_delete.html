@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ book.title }} · Bookshelf{% endblock %}
+{% block content %}
+<h1>Delete “{{ book.title }}”?</h1>
+<p>This can't be undone.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn danger" type="submit">Yes, delete</button>
+  <a class="btn" href="{{ book.get_absolute_url }}">Cancel</a>
+</form>
+{% endblock %}

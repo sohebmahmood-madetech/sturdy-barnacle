@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register · Bookshelf{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="form-row">
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.name == "password1" %}
+        <div class="strength" id="strength" hidden aria-live="polite">
+          <div class="strength-bar"><span></span></div>
+          <div class="strength-label"></div>
+          <div class="strength-feedback helptext"></div>
+        </div>
+      {% endif %}
+      {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+  {% endfor %}
+  <button class="btn primary" type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+<script src="{% static 'accounts/strength.js' %}" data-url="{% url 'password_strength' %}" defer></script>
+{% endblock %}

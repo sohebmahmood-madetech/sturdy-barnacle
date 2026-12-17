@@ -1,0 +1,5 @@
+<form class="inline" method="post" action="{% url 'books:set_status' book.pk action %}">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button class="btn{% if small %} small{% endif %}" type="submit">{{ label }}</button>
+</form>

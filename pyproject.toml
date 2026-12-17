@@ -1,0 +1,27 @@
+[project]
+name = "sturdy-barnacle"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Soheb Mahmood", email = "soheb.mahmood@digital.cabinet-office.gov.uk" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "django>=6.1.4",
+    "django-axes>=9.1.0",
+    "psycopg[binary]>=3.3.10",
+    "zxcvbn>=4.5.0",
+]
+
+[project.scripts]
+sturdy-barnacle = "sturdy_barnacle:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "testcontainers[postgres]>=4.15.0",
+]

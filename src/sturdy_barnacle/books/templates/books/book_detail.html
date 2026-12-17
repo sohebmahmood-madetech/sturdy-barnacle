@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · Bookshelf{% endblock %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p class="muted">by {{ book.author }}</p>
+
+<dl>
+  <dt>Format</dt><dd>{{ book.get_format_display }}</dd>
+  {% if book.narrator %}<dt>Narrator</dt><dd>{{ book.narrator }}</dd>{% endif %}
+  <dt>Status</dt><dd><span class="badge {{ book.status }}">{{ book.get_status_display }}</span></dd>
+  <dt>Rating</dt><dd>{% if book.rating %}{{ book.rating }}/10{% else %}<span class="muted">Not rated</span>{% endif %}</dd>
+  <dt>Started</dt><dd>{{ book.started_on|default:"—" }}</dd>
+  <dt>{% if book.status == "dnf" %}Abandoned{% else %}Finished{% endif %}</dt><dd>{{ book.finished_on|default:"—" }}</dd>
+  {% if book.notes %}<dt>Notes</dt><dd>{{ book.notes|linebreaksbr }}</dd>{% endif %}
+</dl>
+
+<div class="actions">
+  {% include "books/_status_actions.html" %}
+  <a class="btn" href="{% url 'books:update' book.pk %}">Edit</a>
+  <a class="btn danger" href="{% url 'books:delete' book.pk %}">Delete</a>
+</div>
+<p><a href="{% url 'books:list' %}">← Back to all books</a></p>
+{% endblock %}

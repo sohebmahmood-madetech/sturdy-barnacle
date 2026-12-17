@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My books</h1>
+
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ current_q }}" placeholder="Search title or author">
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for value, label in statuses %}
+      <option value="{{ value }}"{% if value == current_status %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="format">
+    <option value="">All formats</option>
+    {% for value, label in formats %}
+      <option value="{{ value }}"{% if value == current_format %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  {% if current_q or current_status or current_format %}<a class="btn" href="{% url 'books:list' %}">Clear</a>{% endif %}
+</form>
+
+{% if book_list %}
+<table>
+  <thead>
+    <tr><th>Title</th><th>Author</th><th>Format</th><th>Status</th><th>Rating</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for book in book_list %}
+    <tr>
+      <td><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.get_format_display }}</td>
+      <td><span class="badge {{ book.status }}">{{ book.get_status_display }}</span></td>
+      <td>{% if book.rating %}{{ book.rating }}/10{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>
+        {% include "books/_status_actions.html" with next=request.get_full_path small=True %}
+        <a class="btn small" href="{% url 'books:update' book.pk %}">Edit</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if is_paginated %}
+<p>
+  {% if page_obj.has_previous %}<a href="?{{ querystring }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  {% if page_obj.has_next %}<a href="?{{ querystring }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+</p>
+{% endif %}
+{% else %}
+<p class="muted">No books yet. <a href="{% url 'books:create' %}">Add one</a>.</p>
+{% endif %}
+{% endblock %}

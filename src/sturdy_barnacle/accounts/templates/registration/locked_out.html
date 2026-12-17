@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load accounts_extras %}
+{% block title %}Locked out · Bookshelf{% endblock %}
+{% block content %}
+<h1>Too many failed login attempts</h1>
+<p>
+  For security, logging in from this network is blocked
+  {% if cooloff_timedelta %}for {{ cooloff_timedelta|timedelta_minutes }} minutes{% else %}for a while{% endif %}.
+  Please wait and try again.
+</p>
+{% endblock %}
